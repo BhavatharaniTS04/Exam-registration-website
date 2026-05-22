@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamReg - Exam Registration System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-header .icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .login-header .icon i {
+            font-size: 32px;
+            color: white;
+        }
+
+        .login-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .login-header p {
+            color: var(--gray);
+            margin-top: 8px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--gray);
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            margin-bottom: -2px;
+        }
+
+        .form-panel {
+            display: none;
+        }
+
+        .form-panel.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--light);
+            color: var(--gray);
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 13px;
+            width: auto;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: var(--danger);
+            border-left: 4px solid var(--danger);
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: var(--success);
+            border-left: 4px solid var(--success);
+        }
+
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: white;
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100%;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sidebar-header p {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+
+        .nav-links {
+            padding: 20px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--gray);
+        }
+
+        .nav-item:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(6, 182, 212, 0.1));
+            color: var(--primary);
+        }
+
+        .nav-item i {
+            width: 20px;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            padding: 24px;
+        }
+
+        .top-bar {
+            background: white;
+            border-radius: 16px;
+            padding: 16px 24px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .page-title h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .page-title p {
+            color: var(--gray);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: var(--light);
+            border-radius: 40px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            padding: 8px 16px;
+            background: #fee2e2;
+            color: var(--danger);
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 8px;
+        }
+
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--light);
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-pending { background: #fef3c7; color: #d97706; }
+        .badge-approved { background: #d1fae5; color: #059669; }
+        .badge-rejected { background: #fee2e2; color: #dc2626; }
+        .badge-paid { background: #d1fae5; color: #059669; }
+        .badge-unpaid { background: #fef3c7; color: #d97706; }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 550px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .ack-card {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .ack-card i {
+            font-size: 64px;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .course-card {
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            transition: all 0.3s;
+        }
+
+        .course-card:hover {
+            border-color: var(--primary);
+        }
+
+        .course-card.registered {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .course-card.payment-pending {
+            border-color: var(--warning);
+            background: rgba(245, 158, 11, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="loginPage" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h1>Exam Registration</h1>
+                <p>Student Registration & Examination System</p>
+            </div>
+            
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                <button class="tab-btn" onclick="switchTab('register')">Register</button>
+            </div>
+
+            <div id="loginAlert" class="alert"></div>
+
+            <div id="loginPanel" class="form-panel active">
+                <div class="form-group">
+                    <label>Registration Number / Email / Username</label>
+                    <input type="text" id="loginInput" placeholder="Enter Registration Number, Email or Username">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password">
+                </div>
+                <div class="form-group">
+                    <label>Login as</label>
+                    <select id="loginRole">
+                        <option value="student">Student</option>
+                        <option value="admin">Admin</option>
+                        <option value="dbadmin">DB Admin</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="doLogin()">Login</button>
+            </div>
+
+            <div id="registerPanel" class="form-panel">
+                <div class="form-group">
+                    <label>Registration Number *</label>
+                    <input type="text" id="regNumber" placeholder="e.g., 2024CS001, REG2024001">
+                </div>
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="regFullName" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Username *</label>
+                    <input type="text" id="regUsername" placeholder="Choose a username">
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="regEmail" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="regPhone" placeholder="9876543210">
+                </div>
+                <div class="form-group">
+                    <label>Password *</label>
+                    <input type="password" id="regPassword" placeholder="Choose a password (min 6 characters)">
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password *</label>
+                    <input type="password" id="regConfirmPassword" placeholder="Confirm your password">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" id="regDob">
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <input type="text" id="regAddress" placeholder="Your address">
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="doRegister()">Create Account</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard" class="dashboard">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-graduation-cap"></i> ExamReg</h2>
+                <p>Exam Registration System</p>
+            </div>
+            <div class="nav-links" id="navLinks"></div>
+        </div>
+
+        <div class="main-content">
+            <div class="top-bar">
+                <div class="page-title">
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p id="pageDesc">Welcome to Exam Registration System</p>
+                </div>
+                <div class="user-info">
+                    <div class="user-badge">
+                        <div class="user-avatar" id="userAvatar">S</div>
+                        <div>
+                            <strong id="userName">Student</strong>
+                            <small id="userRole" style="display: block; font-size: 11px;">student</small>
+                        </div>
+                    </div>
+                    <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+            <div id="contentArea"></div>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Pay Registration Fee - <span id="paymentCourseName"></span></h3>
+                <button class="close-modal" onclick="closeModal('paymentModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <i class="fas fa-credit-card" style="font-size: 48px; color: var(--primary);"></i>
+                    <h4 style="margin-top: 10px;">Registration Fee: ₹<span id="paymentAmount">500</span></h4>
+                    <p id="paymentCourseCode" style="color: var(--gray); font-size: 12px; margin-top: 5px;"></p>
+                </div>
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" id="expiryDate" placeholder="MM/YY">
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="cvv" placeholder="123">
+                            <i class="fas fa-eye toggle-password" onclick="togglePassword('cvv')"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Cardholder Name</label>
+                    <input type="text" id="cardName" placeholder="Name on card">
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-secondary" onclick="closeModal('paymentModal')">Cancel</button>
+                    <button class="btn btn-primary" onclick="processPayment()">Pay ₹<span id="paymentAmountBtn">500</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="examCenterModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Select Exam Center</h3>
+                <button class="close-modal" onclick="closeModal('examCenterModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Choose your preferred exam center</label>
+                    <select id="examCenterSelect">
+                        <option value="Delhi">Delhi</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Chennai">Chennai</option>
+                        <option value="Kolkata">Kolkata</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Ahmedabad">Ahmedabad</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-secondary" onclick="closeModal('examCenterModal')">Cancel</button>
+                    <button class="btn btn-primary" onclick="confirmRegistration()">Confirm Registration</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="ackModal" class="modal">
+        <div class="modal-content">
+            <div class="ack-card">
+                <i class="fas fa-check-circle"></i>
+                <h2 id="ackTitle">Registration Successful!</h2>
+                <p id="ackMessage"></p>
+                <p style="margin-top: 10px; color: var(--gray);" id="ackDetails"></p>
+                <button class="btn btn-primary" style="margin-top: 20px;" onclick="closeModal('ackModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let pendingCourseId = null;
+        let pendingRegistrationId = null;
+
+        function switchTab(tab) {
+            const loginPanel = document.getElementById('loginPanel');
+            const registerPanel = document.getElementById('registerPanel');
+            const tabs = document.querySelectorAll('.tab-btn');
+            
+            if (tab === 'login') {
+                loginPanel.classList.add('active');
+                registerPanel.classList.remove('active');
+                tabs[0].classList.add('active');
+                tabs[1].classList.remove('active');
+            } else {
+                loginPanel.classList.remove('active');
+                registerPanel.classList.add('active');
+                tabs[0].classList.remove('active');
+                tabs[1].classList.add('active');
+            }
+            document.getElementById('loginAlert').classList.remove('show');
+        }
+
+        async function doRegister() {
+            const registration_number = document.getElementById('regNumber').value.trim();
+            const full_name = document.getElementById('regFullName').value.trim();
+            const username = document.getElementById('regUsername').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            const dob = document.getElementById('regDob').value;
+            const address = document.getElementById('regAddress').value.trim();
+
+            if (!registration_number || !full_name || !username || !email || !phone || !password) {
+                showAlert('Please fill all required fields', 'error');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showAlert('Passwords do not match', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showAlert('Password must be at least 6 characters', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        registration_number, full_name, username, email, phone, password, dob, address
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert('Registration successful! Please login.', 'success');
+                    switchTab('login');
+                    
+                    document.getElementById('regNumber').value = '';
+                    document.getElementById('regFullName').value = '';
+                    document.getElementById('regUsername').value = '';
+                    document.getElementById('regEmail').value = '';
+                    document.getElementById('regPhone').value = '';
+                    document.getElementById('regPassword').value = '';
+                    document.getElementById('regConfirmPassword').value = '';
+                    document.getElementById('regDob').value = '';
+                    document.getElementById('regAddress').value = '';
+                } else {
+                    showAlert(data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Network error. Please try again.', 'error');
+            }
+        }
+
+        async function doLogin() {
+            const login_input = document.getElementById('loginInput').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const role = document.getElementById('loginRole').value;
+
+            if (!login_input || !password) {
+                showAlert('Please enter credentials', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({login_input, password, role})
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentUser = data.user;
+                    showDashboard();
+                } else {
+                    showAlert(data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Network error. Please try again.', 'error');
+            }
+        }
+
+        function showAlert(msg, type) {
+            const alertDiv = document.getElementById('loginAlert');
+            alertDiv.className = `alert alert-${type} show`;
+            alertDiv.innerHTML = `<i class="fas fa-${type === 'error' ? 'exclamation-circle' : 'check-circle'}"></i> ${msg}`;
+            setTimeout(() => alertDiv.classList.remove('show'), 3000);
+        }
+
+        function showDashboard() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            
+            document.getElementById('userName').textContent = currentUser.full_name;
+            document.getElementById('userAvatar').textContent = currentUser.full_name.charAt(0);
+            document.getElementById('userRole').textContent = currentUser.role.toUpperCase();
+            
+            loadNavigation();
+            
+            if (currentUser.role === 'student') {
+                loadStudentDashboard();
+            } else if (currentUser.role === 'admin') {
+                loadAdminDashboard();
+            } else if (currentUser.role === 'dbadmin') {
+                loadDBAdminDashboard();
+            }
+        }
+
+        function loadNavigation() {
+            const navLinks = document.getElementById('navLinks');
+            let links = '';
+            
+            if (currentUser.role === 'student') {
+                links = `
+                    <div class="nav-item active" onclick="loadStudentDashboard()">
+                        <i class="fas fa-home"></i> Available Courses
+                    </div>
+                    <div class="nav-item" onclick="loadMyRegistrations()">
+                        <i class="fas fa-id-card"></i> My Registrations
+                    </div>
+                `;
+            } else if (currentUser.role === 'admin') {
+                links = `
+                    <div class="nav-item active" onclick="loadAdminDashboard()">
+                        <i class="fas fa-chart-line"></i> Dashboard
+                    </div>
+                    <div class="nav-item" onclick="loadRegistrations()">
+                        <i class="fas fa-list"></i> All Registrations
+                    </div>
+                    <div class="nav-item" onclick="loadCourses()">
+                        <i class="fas fa-book"></i> Manage Courses
+                    </div>
+                    <div class="nav-item" onclick="loadStudents()">
+                        <i class="fas fa-users"></i> Students
+                    </div>
+                `;
+            } else if (currentUser.role === 'dbadmin') {
+                links = `
+                    <div class="nav-item active" onclick="loadDBAdminDashboard()">
+                        <i class="fas fa-database"></i> Database Overview
+                    </div>
+                    <div class="nav-item" onclick="loadSystemLogs()">
+                        <i class="fas fa-history"></i> System Logs
+                    </div>
+                    <div class="nav-item" onclick="backupData()">
+                        <i class="fas fa-download"></i> Backup Data
+                    </div>
+                `;
+            }
+            
+            navLinks.innerHTML = links;
+        }
+
+        async function loadStudentDashboard() {
+            document.getElementById('pageTitle').textContent = 'Available Courses';
+            document.getElementById('pageDesc').textContent = `Welcome back, ${currentUser.full_name}. Select courses to register for exams.`;
+            
+            try {
+                const [coursesRes, registrationsRes] = await Promise.all([
+                    fetch('/api/courses'),
+                    fetch('/api/my-registrations')
+                ]);
+                
+                const courses = await coursesRes.json();
+                const registrations = await registrationsRes.json();
+                
+                const registrationMap = new Map();
+                registrations.forEach(reg => {
+                    registrationMap.set(reg.course_id, {
+                        id: reg.id,
+                        payment_status: reg.payment_status,
+                        status: reg.status,
+                        fee: reg.fee || 500
+                    });
+                });
+                
+                document.getElementById('contentArea').innerHTML = `
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Registration Number</h3>
+                            <div class="value" style="font-size: 20px;">${currentUser.registration_number}</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Courses Registered</h3>
+                            <div class="value">${registrations.length}</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Fees Paid</h3>
+                            <div class="value">₹${registrations.filter(r => r.payment_status === 'paid').reduce((sum, r) => sum + (r.paid_amount || r.fee || 500), 0)}</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Available Exam Courses</h3>
+                        </div>
+                        <div style="padding: 24px;">
+                            ${courses.map(course => {
+                                const registration = registrationMap.get(course.id);
+                                const isRegistered = !!registration;
+                                const isPaid = isRegistered && registration.payment_status === 'paid';
+                                const isPending = isRegistered && registration.payment_status === 'unpaid';
+                                
+                                let statusClass = '';
+                                let statusBadge = '';
+                                let actionButton = '';
+                                
+                                if (!isRegistered) {
+                                    statusClass = '';
+                                    actionButton = `<button class="btn btn-primary btn-sm" onclick="openExamCenterModal(${course.id})">Register</button>`;
+                                } else if (isPending) {
+                                    statusClass = 'payment-pending';
+                                    statusBadge = '<span class="badge badge-unpaid" style="margin-left: 10px;">Payment Pending</span>';
+                                    actionButton = `<button class="btn btn-warning btn-sm" onclick="payForRegistration(${registration.id}, '${course.course_name}', ${course.fee || 500})">Pay Now (₹${course.fee || 500})</button>`;
+                                } else if (isPaid) {
+                                    statusClass = 'registered';
+                                    statusBadge = '<span class="badge badge-paid" style="margin-left: 10px;">✓ Paid & Registered</span>';
+                                    actionButton = `<span class="badge badge-approved">Registration Complete</span>`;
+                                }
+                                
+                                return `
+                                    <div class="course-card ${statusClass}">
+                                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                                            <div style="flex: 1;">
+                                                <h4 style="margin-bottom: 8px;">${course.course_code} - ${course.course_name} ${statusBadge}</h4>
+                                                <p style="color: var(--gray); font-size: 13px;">Exam Date: ${course.exam_date}</p>
+                                                <p style="color: var(--gray); font-size: 13px;">Available Seats: ${course.available_seats}/${course.total_seats}</p>
+                                                <p style="color: var(--primary); font-weight: 600; margin-top: 8px;">Fee: ₹${course.fee || 500}</p>
+                                            </div>
+                                            <div>
+                                                ${actionButton}
+                                            </div>
+                                        </div>
+                                        ${isPending ? `
+                                            <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);">
+                                                <p style="color: var(--warning); font-size: 12px;">⚠ You have registered for this course but payment is pending. Complete payment to confirm your seat.</p>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error loading courses:', error);
+                showAlert('Error loading courses', 'error');
+            }
+        }
+
+        function openExamCenterModal(courseId) {
+            pendingCourseId = courseId;
+            document.getElementById('examCenterModal').classList.add('open');
+        }
+
+        async function confirmRegistration() {
+            const examCenter = document.getElementById('examCenterSelect').value;
+            
+            try {
+                const response = await fetch('/api/register-course', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        course_id: pendingCourseId,
+                        exam_center: examCenter
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    closeModal('examCenterModal');
+                    const feeAmount = data.fee || 500;
+                    showAcknowledgment('Registration Successful!', 
+                        `Your registration for the course has been created. Please complete the payment to confirm your seat. Amount: ₹${feeAmount}`);
+                    loadStudentDashboard();
+                } else if (data.registration_id) {
+                    closeModal('examCenterModal');
+                    showAcknowledgment('Already Registered', 
+                        `You have already registered for this course but payment is pending. Please complete the payment.`);
+                    loadStudentDashboard();
+                } else {
+                    showAlert(data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Network error. Please try again.', 'error');
+            }
+        }
+
+        function payForRegistration(registrationId, courseName, fee) {
+            pendingRegistrationId = registrationId;
+            document.getElementById('paymentCourseName').textContent = courseName;
+            const amount = fee || 500;
+            document.getElementById('paymentAmount').textContent = amount;
+            document.getElementById('paymentAmountBtn').textContent = amount;
+            document.getElementById('paymentCourseCode').textContent = '';
+            document.getElementById('paymentModal').classList.add('open');
+        }
+
+        async function processPayment() {
+            const cardNumber = document.getElementById('cardNumber').value;
+            const expiry = document.getElementById('expiryDate').value;
+            const cvv = document.getElementById('cvv').value;
+            const cardName = document.getElementById('cardName').value;
+
+            if (!cardNumber || !expiry || !cvv || !cardName) {
+                alert('Please fill all payment details');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/make-payment', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        registration_id: pendingRegistrationId,
+                        payment_method: 'card'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    closeModal('paymentModal');
+                    showAcknowledgment('Payment Successful!', 
+                        `Your payment of ₹${data.amount} for ${data.course_name} (${data.course_code}) is successful.\nTransaction ID: ${data.transaction_id}`);
+                    loadStudentDashboard();
+                    
+                    document.getElementById('cardNumber').value = '';
+                    document.getElementById('expiryDate').value = '';
+                    document.getElementById('cvv').value = '';
+                    document.getElementById('cardName').value = '';
+                } else {
+                    alert(data.error);
+                }
+            } catch (error) {
+                alert('Payment failed. Please try again.');
+            }
+        }
+
+        async function loadMyRegistrations() {
+            document.getElementById('pageTitle').textContent = 'My Registrations';
+            document.getElementById('pageDesc').textContent = 'View all your exam registrations';
+            
+            try {
+                const response = await fetch('/api/my-registrations');
+                const registrations = await response.json();
+                
+                if (registrations.length === 0) {
+                    document.getElementById('contentArea').innerHTML = `
+                        <div class="card" style="text-align: center; padding: 60px;">
+                            <i class="fas fa-file-alt" style="font-size: 64px; color: var(--gray);"></i>
+                            <h3 style="margin-top: 20px;">No Registrations Found</h3>
+                            <p>You haven't registered for any courses yet.</p>
+                            <button class="btn btn-primary" style="margin-top: 20px;" onclick="loadStudentDashboard()">Browse Courses</button>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                document.getElementById('contentArea').innerHTML = `
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>My Exam Registrations</h3>
+                        </div>
+                        <div class="table-responsive">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background: var(--light);">
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Course Code</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Course Name</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Exam Date</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Exam Center</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Fee</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Payment Status</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Registration Status</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Transaction ID</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${registrations.map(reg => `
+                                        <tr>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);"><strong>${reg.course_code}</strong></td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${reg.course_name}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${reg.exam_date}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${reg.exam_center || 'Not selected'}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">₹${reg.fee || 500}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);"><span class="badge badge-${reg.payment_status}">${reg.payment_status.toUpperCase()}</span></td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);"><span class="badge badge-${reg.status}">${reg.status.toUpperCase()}</span></td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${reg.transaction_id || '-'}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">
+                                                ${reg.payment_status === 'unpaid' ? 
+                                                    `<button class="btn btn-warning btn-sm" onclick="payForRegistration(${reg.id}, '${reg.course_name}', ${reg.fee || 500})">Pay Now</button>` : 
+                                                    '<span class="badge badge-approved">Completed</span>'}
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error loading registrations:', error);
+                showAlert('Error loading registrations', 'error');
+            }
+        }
+
+        async function loadAdminDashboard() {
+            document.getElementById('pageTitle').textContent = 'Admin Dashboard';
+            document.getElementById('pageDesc').textContent = 'Overview of registration system';
+            
+            try {
+                const response = await fetch('/api/admin/stats');
+                const stats = await response.json();
+                
+                document.getElementById('contentArea').innerHTML = `
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Students</h3>
+                            <div class="value">${stats.total_students}</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Registrations</h3>
+                            <div class="value">${stats.total_registrations}</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Pending Approvals</h3>
+                            <div class="value">${stats.pending_approvals}</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Collection</h3>
+                            <div class="value">₹${stats.total_collection}</div>
+                        </div>
+                    </div>
+                `;
+                loadRegistrations();
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        async function loadRegistrations() {
+            try {
+                const response = await fetch('/api/admin/registrations');
+                const registrations = await response.json();
+                
+                if (registrations.length === 0) {
+                    document.getElementById('contentArea').innerHTML += `
+                        <div class="card" style="text-align: center; padding: 40px;">
+                            <p>No registrations found.</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                document.getElementById('contentArea').innerHTML += `
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>All Registrations</h3>
+                        </div>
+                        <div class="table-responsive">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background: var(--light);">
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Reg No</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Student Name</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Course</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Exam Center</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Fee</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Payment</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Status</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${registrations.map(reg => `
+                                        <tr>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${reg.registration_number}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${reg.student_name}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${reg.course_code}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${reg.exam_center || '-'}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">₹${reg.fee || 500}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);"><span class="badge badge-${reg.payment_status}">${reg.payment_status.toUpperCase()}</span></td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);"><span class="badge badge-${reg.status}">${reg.status.toUpperCase()}</span></td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">
+                                                ${reg.status === 'pending' && reg.payment_status === 'paid' ? 
+                                                    `<button class="btn btn-primary btn-sm" onclick="approveRegistration(${reg.id})" style="margin-right: 5px;">Approve</button>
+                                                     <button class="btn btn-secondary btn-sm" style="background:#fee2e2; color:#dc2626;" onclick="rejectRegistration(${reg.id})">Reject</button>` : 
+                                                    reg.status === 'pending' && reg.payment_status === 'unpaid' ? 
+                                                    '<span class="badge badge-warning">Awaiting Payment</span>' : '-'}
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error loading registrations:', error);
+            }
+        }
+
+        async function approveRegistration(regId) {
+            if (!confirm('Approve this registration?')) return;
+            
+            try {
+                const response = await fetch(`/api/admin/approve-registration/${regId}`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'}
+                });
+                
+                if (response.ok) {
+                    alert('Registration approved successfully!');
+                    loadAdminDashboard();
+                }
+            } catch (error) {
+                alert('Error approving registration');
+            }
+        }
+
+        async function rejectRegistration(regId) {
+            if (!confirm('Reject this registration? This will restore the seat.')) return;
+            
+            try {
+                const response = await fetch(`/api/admin/reject-registration/${regId}`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'}
+                });
+                
+                if (response.ok) {
+                    alert('Registration rejected and seat restored!');
+                    loadAdminDashboard();
+                }
+            } catch (error) {
+                alert('Error rejecting registration');
+            }
+        }
+
+        async function loadCourses() {
+            document.getElementById('pageTitle').textContent = 'Manage Courses';
+            document.getElementById('pageDesc').textContent = 'Add or modify exam courses';
+            
+            try {
+                const response = await fetch('/api/admin/courses');
+                const courses = await response.json();
+                
+                document.getElementById('contentArea').innerHTML = `
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Course List</h3>
+                            <button class="btn btn-primary btn-sm" onclick="showAddCourseModal()">+ Add Course</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background: var(--light);">
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Code</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Course Name</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Exam Date</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Fee</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Total Seats</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Available Seats</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${courses.map(course => `
+                                        <tr>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);"><strong>${course.course_code}</strong></td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${course.course_name}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${course.exam_date}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">₹${course.fee || 500}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${course.total_seats}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${course.available_seats}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);"><span class="badge badge-${course.status}">${course.status}</span></td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error loading courses:', error);
+            }
+        }
+
+        function showAddCourseModal() {
+            const courseCode = prompt('Enter course code (e.g., CS101):');
+            if (!courseCode) return;
+            
+            const courseName = prompt('Enter course name:');
+            if (!courseName) return;
+            
+            const examDate = prompt('Enter exam date (YYYY-MM-DD):');
+            if (!examDate) return;
+            
+            const totalSeats = prompt('Enter total seats:', '50');
+            const fee = prompt('Enter registration fee:', '500');
+            
+            addCourse(courseCode, courseName, examDate, parseInt(totalSeats), parseInt(fee));
+        }
+
+        async function addCourse(courseCode, courseName, examDate, totalSeats, fee) {
+            try {
+                const response = await fetch('/api/admin/add-course', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        course_code: courseCode,
+                        course_name: courseName,
+                        exam_date: examDate,
+                        total_seats: totalSeats,
+                        fee: fee
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('Course added successfully!');
+                    loadCourses();
+                } else {
+                    alert(data.error);
+                }
+            } catch (error) {
+                alert('Error adding course');
+            }
+        }
+
+        async function loadStudents() {
+            document.getElementById('pageTitle').textContent = 'Students';
+            document.getElementById('pageDesc').textContent = 'Manage student accounts';
+            
+            try {
+                const response = await fetch('/api/admin/students');
+                const students = await response.json();
+                
+                document.getElementById('contentArea').innerHTML = `
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Student List (${students.length} students)</h3>
+                        </div>
+                        <div class="table-responsive">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background: var(--light);">
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Reg No</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Name</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Username</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Email</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Phone</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Registered On</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${students.map(student => `
+                                        <tr>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);"><strong>${student.registration_number}</strong></td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${student.full_name}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${student.username}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${student.email}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${student.phone}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${new Date(student.created_at).toLocaleDateString()}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error loading students:', error);
+            }
+        }
+
+        async function loadDBAdminDashboard() {
+            document.getElementById('pageTitle').textContent = 'Database Admin Dashboard';
+            document.getElementById('pageDesc').textContent = 'System database overview';
+            
+            try {
+                const statsResponse = await fetch('/api/admin/stats');
+                const stats = await statsResponse.json();
+                
+                document.getElementById('contentArea').innerHTML = `
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Students</h3>
+                            <div class="value">${stats.total_students}</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Registrations</h3>
+                            <div class="value">${stats.total_registrations}</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Collection</h3>
+                            <div class="value">₹${stats.total_collection}</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Active Courses</h3>
+                            <div class="value">${stats.active_courses}</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Database Statistics</h3>
+                        </div>
+                        <div style="padding: 24px;">
+                            <ul style="list-style: none;">
+                                <li style="padding: 10px 0;">✓ Database Status: <span class="badge badge-approved">Active</span></li>
+                                <li style="padding: 10px 0;">✓ Last Backup: ${new Date().toLocaleString()}</li>
+                                <li style="padding: 10px 0;">✓ Database Engine: SQLite 3</li>
+                                <li style="padding: 10px 0;">✓ Total Payments Processed: ${stats.total_collection > 0 ? '₹' + stats.total_collection : '₹0'}</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        async function loadSystemLogs() {
+            document.getElementById('pageTitle').textContent = 'System Logs';
+            document.getElementById('pageDesc').textContent = 'Audit trail of all activities';
+            
+            try {
+                const response = await fetch('/api/dbadmin/logs');
+                const logs = await response.json();
+                
+                document.getElementById('contentArea').innerHTML = `
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Activity Logs (Last 100 entries)</h3>
+                        </div>
+                        <div class="table-responsive">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background: var(--light);">
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Time</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">User</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Action</th>
+                                        <th style="padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);">Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${logs.map(log => `
+                                        <tr>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${new Date(log.created_at).toLocaleString()}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${log.username}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${log.action}</td>
+                                            <td style="padding: 12px 16px; border-bottom: 1px solid var(--border);">${log.details || '-'}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error loading logs:', error);
+            }
+        }
+
+        async function backupData() {
+            try {
+                const response = await fetch('/api/dbadmin/backup');
+                const data = await response.json();
+                
+                const dataStr = JSON.stringify(data, null, 2);
+                const blob = new Blob([dataStr], {type: 'application/json'});
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `examreg_backup_${new Date().toISOString().slice(0,19)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                
+                alert('Backup downloaded successfully!');
+            } catch (error) {
+                alert('Error creating backup');
+            }
+        }
+
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            const icon = field.nextElementSibling;
+            if (field.type === 'password') {
+                field.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                field.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        function showAcknowledgment(title, message) {
+            document.getElementById('ackTitle').textContent = title;
+            document.getElementById('ackMessage').textContent = message;
+            document.getElementById('ackDetails').innerHTML = '';
+            document.getElementById('ackModal').classList.add('open');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('open');
+        }
+
+        async function logout() {
+            await fetch('/api/logout', {method: 'POST'});
+            currentUser = null;
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('loginInput').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+    </script>
+</body>
+</html>
